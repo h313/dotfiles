@@ -2,10 +2,14 @@ local fzf_lua = require('fzf-lua')
 
 local keymap = vim.keymap.set
 
+local function show_float(_, bufnr)
+  vim.diagnostic.open_float({ bufnr = bufnr, scope = 'cursor', focus = false })
+end
+
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('UserLspAttach', {}),
   callback = function(ev)
-    local opts = { buffer = ev.buf, silent = true }
+    local opts = { buf = ev.buf, silent = true }
 
     -- jump to definition
     keymap('n', 'gd', vim.lsp.buf.definition, opts)
@@ -14,8 +18,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
     keymap('n', '<F3>', vim.lsp.buf.format, opts)
 
     -- Jump LSP diagnostics
-    keymap('n', '[g', function() vim.diagnostic.jump({ count = -1, float = true }) end, opts)
-    keymap('n', ']g', function() vim.diagnostic.jump({ count = 1, float = true }) end, opts)
+    keymap('n', '[g', function() vim.diagnostic.jump({ count = -1, on_jump = show_float }) end, opts)
+    keymap('n', ']g', function() vim.diagnostic.jump({ count = 1, on_jump = show_float }) end, opts)
 
     -- Rename symbol
     keymap('n', '<leader>rn', vim.lsp.buf.rename, opts)

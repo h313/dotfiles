@@ -215,10 +215,10 @@ require('vsrocq').setup({
   },
   lsp = {
     on_attach = function(_, bufnr)
-      vim.keymap.set({ 'n', 'i' }, '<C-M-j>', '<cmd>VsRocq stepForward<CR>', { buffer = bufnr, desc = 'VsRocq step forward' })
-      vim.keymap.set({ 'n', 'i' }, '<C-M-k>', '<cmd>VsRocq stepBackward<CR>', { buffer = bufnr, desc = 'VsRocq step backward' })
-      vim.keymap.set({ 'n', 'i' }, '<C-M-l>', '<cmd>VsRocq interpretToPoint<CR>', { buffer = bufnr, desc = 'VsRocq interpret to point' })
-      vim.keymap.set({ 'n', 'i' }, '<C-M-g>', '<cmd>VsRocq interpretToEnd<CR>', { buffer = bufnr, desc = 'VsRocq interpret to end' })
+      vim.keymap.set({ 'n', 'i' }, '<C-M-j>', '<cmd>VsRocq stepForward<CR>', { buf = bufnr, desc = 'VsRocq step forward' })
+      vim.keymap.set({ 'n', 'i' }, '<C-M-k>', '<cmd>VsRocq stepBackward<CR>', { buf = bufnr, desc = 'VsRocq step backward' })
+      vim.keymap.set({ 'n', 'i' }, '<C-M-l>', '<cmd>VsRocq interpretToPoint<CR>', { buf = bufnr, desc = 'VsRocq interpret to point' })
+      vim.keymap.set({ 'n', 'i' }, '<C-M-g>', '<cmd>VsRocq interpretToEnd<CR>', { buf = bufnr, desc = 'VsRocq interpret to end' })
     end,
   },
 })
