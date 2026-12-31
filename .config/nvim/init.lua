@@ -6,6 +6,7 @@ require('keybinds')
 
 vim.cmd('call py3eval(\'0\')')
 
+if vim.env.TERM_PROGRAM == 'rex' then vim.g.clipboard = 'osc52' end
 vim.opt.clipboard:append {'unnamedplus'}
 vim.o.mouse = 'a'
 
